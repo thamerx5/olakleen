@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحث عن شحنة - Ola Kleen الكويت</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+        }
+
+        .sidebar {
+            background-color: var(--primary-color);
+            color: white;
+            height: calc(100vh - 76px);
+            position: sticky;
+            top: 76px;
+        }
+
+            .sidebar .nav-link {
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+                .sidebar .nav-link:hover,
+                .sidebar .nav-link.active {
+                    background-color: rgba(255, 255, 255, 0.1);
+                    color: white;
+                }
+
+        .main-content {
+            background-color: white;
+            min-height: calc(100vh - 76px);
+            padding: 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background-color: #c0392b;
+            }
+
+        .section-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .search-form {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .admin-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .currency {
+            font-weight: bold;
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shipping-fast me-2"></i>
+                Ola Kleen الكويت
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الصفحة الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-shipment.html">إضافة شحنة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="customers.html">العملاء</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- الشريط الجانبي -->
+            <div class="col-lg-2 col-md-3 p-0">
+                <div class="sidebar">
+                    <div class="p-3">
+                        <div class="admin-info text-center">
+                            <i class="fas fa-user-circle fa-2x mb-2"></i>
+                            <h6>ثامر المحمد</h6>
+                            <small>مدير النظام</small>
+                            <div class="mt-2">
+                                <i class="fas fa-phone"></i> 55665192
+                            </div>
+                        </div>
+
+                        <ul class="nav flex-column mt-3">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">
+                                    <i class="fas fa-tachometer-alt me-2"></i>
+                                    لوحة التحكم
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="add-shipment.html">
+                                    <i class="fas fa-plus-circle me-2"></i>
+                                    إضافة شحنة جديدة
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="search.html">
+                                    <i class="fas fa-search me-2"></i>
+                                    بحث عن شحنة
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="customers.html">
+                                    <i class="fas fa-users me-2"></i>
+                                    إدارة العملاء
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المحتوى الرئيسي -->
+            <div class="col-lg-10 col-md-9 main-content">
+                <h2 class="mb-4">بحث وتعديل الشحنات</h2>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="search-form">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">رقم التتبع</label>
+                                        <input type="text" class="form-control" placeholder="أدخل رقم التتبع">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">اسم المستلم</label>
+                                        <input type="text" class="form-control" placeholder="أدخل اسم المستلم">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">رقم الهاتف</label>
+                                        <input type="text" class="form-control" placeholder="أدخل رقم الهاتف">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">وسيط الشحن</label>
+                                        <select class="form-select">
+                                            <option value="">كل الوسطاء</option>
+                                            <option value="aramex">Aramex</option>
+                                            <option value="dhl">DHL</option>
+                                            <option value="fedex">FedEx</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">حالة الشحنة</label>
+                                        <select class="form-select">
+                                            <option value="">كل الحالات</option>
+                                            <option value="processing">قيد المعالجة</option>
+                                            <option value="shipped">تم الشحن</option>
+                                            <option value="delivered">تم التسليم</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">البلد</label>
+                                        <select class="form-select">
+                                            <option value="">كل البلدان</option>
+                                            <option value="kw">الكويت</option>
+                                            <option value="sa">السعودية</option>
+                                            <option value="ae">الإمارات</option>
+                                            <option value="qa">قطر</option>
+                                            <option value="bh">البحرين</option>
+                                            <option value="om">عمان</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button class="btn btn-primary me-2">
+                                    <i class="fas fa-search me-1"></i>
+                                    بحث
+                                </button>
+                                <button class="btn btn-outline-secondary">
+                                    <i class="fas fa-times me-1"></i>
+                                    مسح الحقول
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>رقم التتبع</th>
+                                        <th>المرسل</th>
+                                        <th>المستلم</th>
+                                        <th>الهاتف</th>
+                                        <th>البلد</th>
+                                        <th>الوسيط</th>
+                                        <th>التاريخ</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>OK123456789</td>
+                                        <td>متجر Ola Kleen</td>
+                                        <td>أحمد السعدي</td>
+                                        <td>0512345678</td>
+                                        <td>الكويت</td>
+                                        <td>Aramex</td>
+                                        <td>2023-10-15</td>
+                                        <td><span class="badge bg-success">تم التسليم</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#editModal">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>OK987654321</td>
+                                        <td>أحمد محمد</td>
+                                        <td>محمد الغامدي</td>
+                                        <td>0559876543</td>
+                                        <td>السعودية</td>
+                                        <td>DHL</td>
+                                        <td>2023-10-18</td>
+                                        <td><span class="badge bg-warning">قيد الشحن</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#editModal">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>OK456789123</td>
+                                        <td>سارة عبدالله</td>
+                                        <td>فاطمة العتيبي</td>
+                                        <td>0501234567</td>
+                                        <td>الإمارات</td>
+                                        <td>FedEx</td>
+                                        <td>2023-10-20</td>
+                                        <td><span class="badge bg-warning">قيد الشحن</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#editModal">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal للتعديل -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تعديل بيانات الشحنة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">رقم التتبع</label>
+                                    <input type="text" class="form-control" value="OK123456789">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">اسم المستلم</label>
+                                    <input type="text" class="form-control" value="أحمد السعدي">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">رقم هاتف المستلم</label>
+                                    <input type="text" class="form-control" value="0512345678">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">وسيط الشحن</label>
+                                    <select class="form-select">
+                                        <option value="aramex" selected>Aramex</option>
+                                        <option value="dhl">DHL</option>
+                                        <option value="fedex">FedEx</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">حالة الشحنة</label>
+                                    <select class="form-select">
+                                        <option value="processing">قيد المعالجة</option>
+                                        <option value="shipped">تم الشحن</option>
+                                        <option value="delivered" selected>تم التسليم</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">تاريخ الشحن</label>
+                                    <input type="date" class="form-control" value="2023-10-15">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary">حفظ التغييرات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', function() {
+            // وظائف البحث والتعديل
+            document.querySelector('.search-form .btn-primary').addEventListener('click', function() {
+                alert('سيتم البحث عن الشحنات حسب المعايير المحددة');
+            });
+
+            document.querySelector('.search-form .btn-outline-secondary').addEventListener('click', function() {
+                document.querySelectorAll('.search-form input, .search-form select').forEach(function(element) {
+                    element.value = '';
+                });
+            });
+        });</script>
+</body>
+</html>
